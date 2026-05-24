@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <button onclick="tambah()">Tambah Test</button>
+  <script>
+    const firebaseConfig = { apiKey: "YOUR_API_KEY", ... }; // ganti dengan milik Anda
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    async function tambah() {
+      await db.collection("test").add({ waktu: new Date().toString() });
+      alert("Berhasil");
+    }
+  </script>
+</body>
+</html>
